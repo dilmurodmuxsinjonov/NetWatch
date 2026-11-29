@@ -1,0 +1,1 @@
+"""NetWatch FastAPI application package."""
