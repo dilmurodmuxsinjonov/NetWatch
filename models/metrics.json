@@ -1,0 +1,74 @@
+{
+  "best_model": "XGBoost",
+  "dataset_size": 10000,
+  "train_size": 7000,
+  "val_size": 1500,
+  "test_size": 1500,
+  "feature_count": 28,
+  "models": {
+    "Logistic Regression": {
+      "validation": {
+        "accuracy": 0.8287,
+        "precision": 0.8438,
+        "recall": 0.8067,
+        "f1_score": 0.8248,
+        "roc_auc": 0.9206
+      },
+      "test": {
+        "accuracy": 0.8133,
+        "precision": 0.8264,
+        "recall": 0.7933,
+        "f1_score": 0.8095,
+        "roc_auc": 0.9
+      }
+    },
+    "Random Forest": {
+      "validation": {
+        "accuracy": 0.9193,
+        "precision": 0.91,
+        "recall": 0.9307,
+        "f1_score": 0.9202,
+        "roc_auc": 0.9719
+      },
+      "test": {
+        "accuracy": 0.896,
+        "precision": 0.8939,
+        "recall": 0.8987,
+        "f1_score": 0.8963,
+        "roc_auc": 0.9599
+      }
+    },
+    "HistGradientBoosting": {
+      "validation": {
+        "accuracy": 0.9187,
+        "precision": 0.9142,
+        "recall": 0.924,
+        "f1_score": 0.9191,
+        "roc_auc": 0.9756
+      },
+      "test": {
+        "accuracy": 0.9053,
+        "precision": 0.9097,
+        "recall": 0.9,
+        "f1_score": 0.9048,
+        "roc_auc": 0.9643
+      }
+    },
+    "XGBoost": {
+      "validation": {
+        "accuracy": 0.918,
+        "precision": 0.9109,
+        "recall": 0.9267,
+        "f1_score": 0.9187,
+        "roc_auc": 0.9773
+      },
+      "test": {
+        "accuracy": 0.9013,
+        "precision": 0.9024,
+        "recall": 0.9,
+        "f1_score": 0.9012,
+        "roc_auc": 0.9626
+      }
+    }
+  }
+}
