@@ -1,0 +1,31 @@
+[project]
+name = "netwatch"
+version = "1.0.0"
+description = "NetWatch — Real-time Phishing URL Detection using Machine Learning, FastAPI, and Chrome Extension (MV3)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "scikit-learn>=1.5.0",
+    "xgboost>=2.1.0",
+    "pandas>=2.2.0",
+    "numpy>=2.0.0",
+    "matplotlib>=3.9.0",
+    "seaborn>=0.13.0",
+    "joblib>=1.4.0",
+    "requests>=2.32.0",
+    "pillow>=10.4.0",
+    "nbformat>=5.10.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "httpx>=0.27.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
