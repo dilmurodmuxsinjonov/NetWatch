@@ -11,6 +11,10 @@ env/
 *.egg-info/
 dist/
 build/
+NetWatch_Portable/
+NetWatch_Portable.zip
+*.spec
+.jupyter_runtime/
 
 # Jupyter
 .ipynb_checkpoints/

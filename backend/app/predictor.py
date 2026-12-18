@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 import time
 from pathlib import Path
 from urllib.parse import urlparse
@@ -17,7 +18,18 @@ from ml.features import (
     normalize_url,
 )
 
-DEFAULT_MODEL_PATH = Path(__file__).resolve().parent.parent.parent / "models" / "netwatch_model.joblib"
+
+def _resolve_default_model_path() -> Path:
+    if getattr(sys, "frozen", False):
+        base = Path(getattr(sys, "_MEIPASS", Path(sys.executable).resolve().parent))
+        candidate = base / "models" / "netwatch_model.joblib"
+        if candidate.exists():
+            return candidate
+        return Path(sys.executable).resolve().parent / "models" / "netwatch_model.joblib"
+    return Path(__file__).resolve().parent.parent.parent / "models" / "netwatch_model.joblib"
+
+
+DEFAULT_MODEL_PATH = _resolve_default_model_path()
 
 # Well-known verified root domains to prevent false positives on benign top sites
 TRUSTED_ROOT_DOMAINS: frozenset[str] = frozenset(
