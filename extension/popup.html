@@ -10,59 +10,119 @@
   <div class="app">
     <header class="header">
       <div class="brand">
-        <img src="icons/icon48.png" alt="NetWatch" class="logo" />
-        <div>
-          <div class="brand-name">NetWatch</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M2.5 12C4.8 7.5 8.2 5.25 12 5.25C15.8 5.25 19.2 7.5 21.5 12C19.2 16.5 15.8 18.75 12 18.75C8.2 18.75 4.8 16.5 2.5 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="3.2" fill="currentColor"/>
+            <circle cx="12" cy="12" r="1.2" fill="#090D16"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-row">
+            <span class="brand-name">NetWatch</span>
+            <span class="version-pill">ML v1.0</span>
+          </div>
           <div class="brand-sub" id="t-tagline">Kuzatuvchi ML Himoya</div>
         </div>
       </div>
-      <div class="controls">
-        <div class="lang-pill">
-          <button id="lang-uz" class="lang-btn active">UZ</button>
-          <button id="lang-en" class="lang-btn">EN</button>
+
+      <div class="header-controls">
+        <div class="lang-pill" role="group" aria-label="Language">
+          <button id="lang-uz" class="lang-btn active" type="button">UZ</button>
+          <button id="lang-en" class="lang-btn" type="button">EN</button>
         </div>
-        <label class="switch" title="Toggle Protection">
+        <label class="switch" title="Himoyani yoqish / o'chirish">
           <input type="checkbox" id="toggle-enabled" checked />
           <span class="slider"></span>
         </label>
       </div>
     </header>
 
-    <section class="card status-card" id="status-card">
-      <div class="status-top">
-        <span class="status-badge safe" id="status-badge">XAVFSIZ</span>
-        <span class="api-pill" id="api-source">ML API</span>
-      </div>
-      <div class="current-url" id="current-url">—</div>
-      <div class="meter-row">
-        <span id="t-risk-label">Xavf ehtimoli</span>
-        <strong id="risk-percent">0%</strong>
-      </div>
-      <div class="meter-track">
-        <div class="meter-fill" id="meter-fill" style="width: 0%"></div>
-      </div>
-      <ul class="signals" id="signals-list"></ul>
-    </section>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="monitor" id="tab-monitor" type="button" role="tab" aria-selected="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3L4 6.5V11.5C4 16.5 7.4 20.9 12 22C16.6 20.9 20 16.5 20 11.5V6.5L12 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+        </svg>
+        <span id="t-tab-monitor">Nazorat</span>
+      </button>
+      <button class="tab-btn" data-tab="history" id="tab-history" type="button" role="tab" aria-selected="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/>
+          <path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+        <span id="t-tab-history">Tarix</span>
+        <span class="tab-count" id="history-count">0</span>
+      </button>
+    </nav>
 
-    <section class="card scanner-card">
-      <div class="section-title" id="t-manual-title">Havolani qo'lda tekshirish</div>
-      <form id="manual-form" class="scan-form">
-        <input
-          type="text"
-          id="manual-url"
-          placeholder="https://example.com..."
-          autocomplete="off"
-          required
-        />
-        <button type="submit" id="t-scan-btn">Tekshirish</button>
-      </form>
-      <div id="manual-result" class="manual-result hidden"></div>
-    </section>
+    <main id="panel-monitor" class="panel active">
+      <section class="hero-card" id="status-card" data-level="safe">
+        <div class="hero-grid">
+          <div class="gauge-wrap" aria-label="Risk Gauge">
+            <svg class="gauge-svg" viewBox="0 0 100 100">
+              <circle class="gauge-bg" cx="50" cy="50" r="40" />
+              <circle class="gauge-arc" id="gauge-arc" cx="50" cy="50" r="40" />
+            </svg>
+            <div class="gauge-center">
+              <span class="gauge-pct" id="risk-percent">0%</span>
+              <span class="gauge-label" id="t-risk-short">Xavf</span>
+            </div>
+          </div>
 
-    <section class="card history-card">
-      <div class="section-title" id="t-history-title">Oxirgi tekshiruvlar</div>
+          <div class="hero-info">
+            <div class="hero-meta">
+              <span class="status-badge safe" id="status-badge">XAVFSIZ</span>
+              <span class="api-pill" id="api-source">ML API</span>
+            </div>
+            <div class="current-host" id="current-host">—</div>
+            <div class="current-url" id="current-url">—</div>
+            <div class="telemetry-row" id="telemetry-row">
+              <span id="t-model-label">Model:</span>
+              <strong id="model-name">XGBoost</strong>
+              <span class="sep">•</span>
+              <span id="latency-val">0 ms</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="signals" id="signals-list"></ul>
+      </section>
+
+      <section class="scanner-section">
+        <label class="section-label" for="manual-url" id="t-manual-title">Havolani qo'lda tekshirish</label>
+        <form id="manual-form" class="scan-form" novalidate>
+          <div class="input-wrap">
+            <svg class="input-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="text"
+              id="manual-url"
+              placeholder="https://example.com/..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <button type="submit" id="t-scan-btn">Tekshirish</button>
+        </form>
+        <div class="input-error hidden" id="manual-error"></div>
+        <div id="manual-result" class="manual-result hidden"></div>
+      </section>
+    </main>
+
+    <main id="panel-history" class="panel">
+      <div class="history-header">
+        <span class="section-label" id="t-history-title">Oxirgi tekshiruvlar</span>
+        <button class="clear-btn" id="clear-history" type="button">Tozalash</button>
+      </div>
       <ul class="history-list" id="history-list"></ul>
-    </section>
+    </main>
+
+    <footer class="footer">
+      <span class="footer-dot" id="footer-dot"></span>
+      <span id="t-footer-status">Real-vaqt himoya faol</span>
+    </footer>
   </div>
   <script src="popup.js"></script>
 </body>
